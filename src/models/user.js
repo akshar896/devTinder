@@ -86,6 +86,11 @@ userSchema.methods.validatePassword=async function(inputPassword){
     const isPasswordValid=await bcrypt.compare(inputPassword,user.password);
     return isPasswordValid;
 }
+
+userSchema.pre("save",async function(){
+    if (!this.isModified("password")) return;
+    this.password = await bcrypt.hash(this.password, 10);
+})
 // after adding timestamps it saves user create time and update time
 const userModel=mongoose.model("User",userSchema);
 module.exports=userModel;

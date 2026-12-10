@@ -17,9 +17,7 @@ authRouter.post("/signup",async (req,res)=>{
         const passwordHash=await bcrypt.hash(password,10);
         console.log(passwordHash);
         //creating a new instance of the user
-        const user=new User({
-            firstName,lastName,emailId,password:passwordHash
-        })
+        const user=new User(req.body)
         await user.save();
         res.send("User saved successfully");
     }
@@ -39,7 +37,7 @@ authRouter.post("/login",async (req,res)=>{
         if(isPasswordValid){
             const token=await user.getJwt();
             const cookie=res.cookie("token",token);
-            res.send("Logged in successfully");
+            res.send(user);
         }
         else{
             throw new Error("Invalid password");
