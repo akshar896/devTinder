@@ -4,8 +4,13 @@ const express=require('express');
 const profileRouter=express.Router();
 const {validateEditField}=require('../utils/validation');
 profileRouter.get("/profile/view",userAuth,async (req,res)=>{
-    const user=req.user;
-    res.send(user);
+    try{
+        const user=req.user;
+        res.send(user);
+    }
+    catch(err){
+        res.status(400).send(err.message);
+    }
 })
 
 profileRouter.get("/profile/edit",userAuth,async (req,res)=>{
