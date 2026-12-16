@@ -14,7 +14,7 @@ const validateSignUpData=(req)=>{
 }
 
 const validateEditField=(req)=>{
-    const allowedField=["firstName","lastName","age","password","skills"];
+    const allowedField=["firstName","lastName","age","password","skills","photoURL","city","about","gender",];
     const isAllowed=Object.keys(req.body).every(field=>allowedField.includes(field));
     return isAllowed;
 }

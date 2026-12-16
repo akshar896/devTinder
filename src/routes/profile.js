@@ -13,17 +13,17 @@ profileRouter.get("/profile/view",userAuth,async (req,res)=>{
     }
 })
 
-profileRouter.get("/profile/edit",userAuth,async (req,res)=>{
+profileRouter.patch("/profile/edit",userAuth,async (req,res)=>{
     try{
         if(!validateEditField(req)){
             throw new Error("Can not edit this field");
         }
         const loggedInUser=req.user;
         Object.keys(req.body).forEach(key=>{loggedInUser[key]=req.body[key]});
+        await loggedInUser.save();
         res.json({message:'${loggedInUser.firstName} profile is updated successfully',
             data:loggedInUser
         });
-        await loggedInUser.save();
     }
     catch(err){
         res.status(400).send(err.message);

@@ -2,7 +2,7 @@ const {userAuth}=require("../middlwares/auth");
 const ConnectionRequest=require('../models/connectionRequest');
 const express=require("express");
 const userRouter=express.Router();
-const USER_SAFE_DATA = "firstName lastName age gender";
+const USER_SAFE_DATA = "firstName lastName age gender photoURL about";
 const User=require("../models/user")
 userRouter.get("/users/requests/received",userAuth,async (req,res)=>{
     try{
