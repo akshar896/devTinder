@@ -9,13 +9,9 @@ const {userAuth}=require("../middlwares/auth");
 
 authRouter.post("/signup",async (req,res)=>{
     try{
-        //Validation of data
         validateSignUpData(req);
         const {firstName,lastName,emailId,password}=req.body;
-        //Encrypt the password
         const passwordHash=await bcrypt.hash(password,10);
-        console.log(passwordHash);
-        //creating a new instance of the user
         const user=new User({ firstName, lastName, emailId, password: passwordHash })
         await user.save();
         const token=await user.getJwt();
