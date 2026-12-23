@@ -10,18 +10,15 @@ requestRouter.post("/request/send/:status/:toUserId",userAuth,async (req,res)=>{
         const status=req.params.status;
         console.log(fromUserId);
         const allowedStatus=["ignored","interested"];
-        console.log("1st");
         if(!allowedStatus.includes(status)){
             return res
           .status(400)
           .json({ message: "Invalid status type: " + status });
         }
-        console.log("2nd");
         const toUser=await User.findById(toUserId);
         if(!toUser){
             return res.status(404).json({message:"User not found!"});
         }
-        console.log("3rd");
         const existingConnectionRequest = await ConnectionRequest.findOne({
             $or: [
               { fromUserId, toUserId },
@@ -33,7 +30,6 @@ requestRouter.post("/request/send/:status/:toUserId",userAuth,async (req,res)=>{
               .status(400)
               .send({ message: "Connection Request Already Exists!!" });
           }
-          console.log("4th");
         const connectionRequest=new ConnectionRequest({
             fromUserId:fromUserId,
             toUserId:toUserId,

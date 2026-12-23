@@ -10,7 +10,7 @@ userRouter.get("/users/requests/received",userAuth,async (req,res)=>{
         const connections=await ConnectionRequest.find({
             toUserId:loggedInUser._id,
             status:"interested",
-        }).populate("fromUserId", "firstName lastName age gender");
+        }).populate("fromUserId", "firstName lastName age gender photoURL");
         if(!connections){
             return res.status(200).json({message:"You have no connections"});
         }
@@ -33,7 +33,7 @@ userRouter.get("/users/connections",userAuth,async (req,res)=>{
                 {fromUserId:loggedInUser._id,status:"accepted"},
                 {toUserId:loggedInUser._id,status:"accepted"},
             ]
-        }).populate("fromUserId", "firstName lastName").populate("toUserId", "firstName lastName")
+        }).populate("fromUserId", "firstName lastName age gender about photoURL").populate("toUserId", "firstName lastName age gender about photoURL")
         if(!connections){
             return res.status(200).json({message:"You have no connections"});
         }
