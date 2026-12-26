@@ -11,14 +11,19 @@ authRouter.post("/signup",async (req,res)=>{
     try{
         validateSignUpData(req);
         const {firstName,lastName,emailId,password}=req.body;
-        const passwordHash=await bcrypt.hash(password,10);
-        const user=new User({ firstName, lastName, emailId, password: passwordHash })
-        await user.save();
-        const token=await user.getJwt();
-        res.cookie("token",token,{ httpOnly: true });
-        res.json({message:"User daved successfully",
-            data:user
-        });
+        const existingUser=await User.findOne({emailId});
+        if(!existingUser){
+            const user=new User({firstName,lastName,emailId,password});
+            await user.save();
+            const token=await user.getJwt();
+            res.cookie("token",token,{ httpOnly: true });
+            res.json({message:"User daved successfully",
+                data:user
+            });
+        }
+        else{
+            throw new Error("User exists");
+        }
     }
     catch(err){
         res.status(400).send("Error:"+err.message);
