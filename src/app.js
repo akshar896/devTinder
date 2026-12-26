@@ -26,5 +26,5 @@ connectDB().then(()=>{
         console.log("Server is listening on the port 3000");
     });
 }).catch((err)=>{
-    res.send(err.message);
+    console.log("Database connection failed:", err.message);
 });
