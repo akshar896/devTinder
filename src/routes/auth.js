@@ -17,7 +17,7 @@ authRouter.post("/signup",async (req,res)=>{
             await user.save();
             const token=await user.getJwt();
             res.cookie("token",token,{ httpOnly: true });
-            res.json({message:"User daved successfully",
+            res.json({message:"User saved successfully",
                 data:user
             });
         }
